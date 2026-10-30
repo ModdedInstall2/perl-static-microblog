@@ -25,7 +25,7 @@ sub parse {
 
         # First, we apply our custom parsing to the post.
         # This assumes that the post follows a very particular format -
-        # namely, that all images and videos are to be stored in the same folder.
+        # namely, that all images and videos are stored in the same folder.
         # ...Huh, I guess it wasn't that particular after all.
         #
         # I recommend naming all uploaded files as follows:
@@ -42,12 +42,10 @@ sub parse {
         open(my $f, "+<", $path)
             or die "Can't open +< $path: $!";
 
-        while (my $line = readline($f)) {
-            my @currentline = map qr/$line/si, "";
-        }
-
         # Convert resulting file to HTML
-
+        my $converter = Markdown::Perl->new();
+        $converter->set_mode("cmark");
+        my $html = $converter->convert($path);
     } else {
         die "You need to pass an absolute file path for this subroutine to work.
         It seriously can't do anything without a file with which to do its thing.";
