@@ -23,6 +23,9 @@ sub parse {
     my $path = @_;
     if (defined $path) {
 
+        # We need to specify what image paths look like.
+        my $image = "!\[.\]\(.\.(jpeg|jpg|png|webp|gif|apng|heic|heif)\)";
+
         # First, we apply our custom parsing to the post.
         # This assumes that the post follows a very particular format -
         # namely, that all images and videos are stored in the same folder.
@@ -42,6 +45,10 @@ sub parse {
         open(my $f, "+<", $path)
             or die "Can't open +< $path: $!";
 
+        # Clean up any image paths.
+        if (index(/$image/gc, $f) != -1) {
+
+        }
         # Convert resulting file to HTML
         my $converter = Markdown::Perl->new();
         $converter->set_mode("cmark");
