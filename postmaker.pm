@@ -6,6 +6,8 @@
 # Licensed under the GNU General Public License, a copy of which is included with this repository.
 #
 
+package Postmaker;
+
 use strict;
 use warnings;
 
@@ -15,12 +17,12 @@ use Markdown::Perl;
 # Expose the parse subroutine to be run externally.
 # I don't actually know if I need to do this, but it can't hurt, can it?
 use Exporter;
-our @ISA       = qw(Exporter);
-our @EXPORT_OK = qw(parse);
+our @ISA    = qw(Exporter);
+our @EXPORT = qw(parse);
 
 sub parse {
     # We need to pass a file path to the function so it can do things.
-    my $path = @_;
+    my ($path) = @_;
     if (defined $path) {
 
         # We need to specify what image paths look like.
@@ -45,16 +47,26 @@ sub parse {
         open(my $f, "+<", $path)
             or die "Can't open +< $path: $!";
 
-        # Clean up any image paths.
-        if (index(/$image/gc, $f) != -1) {
+        # Pulled this snippet from StackOverflow for debugging purposes.
+        # https://stackoverflow.com/questions/953707/in-perl-how-can-i-read-an-entire-file-into-a-string#953885
+        my $document = do {
+            local $/ = undef;
+            <$f>;
+        };
 
-        }
+        # Clean up any image paths.
+        #if (index(/$image/gc, $f) != -1) {
+        #
+        #}
         # Convert resulting file to HTML
         my $converter = Markdown::Perl->new();
         $converter->set_mode("cmark");
-        my $html = $converter->convert($path);
+        my $html = $converter->convert($document);
+        print $html;
+
     } else {
-        die "You need to pass an absolute file path for this subroutine to work.
-        It seriously can't do anything without a file with which to do its thing.";
+        die "You need to pass an absolute file path for this subroutine to work. \n$!";
     }
 }
+
+1;
