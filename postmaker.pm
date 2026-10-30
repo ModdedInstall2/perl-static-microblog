@@ -25,24 +25,29 @@ sub parse {
 
         # First, we apply our custom parsing to the post.
         # This assumes that the post follows a very particular format -
-        # namely, that all images and videos are to be stored in the same folder,
-        # and that the first line is a main header featuring a timestamp formatted as:
-        # YYYY-MM-DD HH.MM ##
+        # namely, that all images and videos are to be stored in the same folder.
+        # ...Huh, I guess it wasn't that particular after all.
+        #
+        # I recommend naming all uploaded files as follows:
+        # YYYY-MM-DD HH.MM ##.md
+        # wherein ## is the post number from that specific minute, starting at 00
+        # and theoretically capping off at 99 (although that would require you
+        # to upload a file every 0.6 seconds, because it goes back to 00 at the
+        # next minute, so... yeah, it's fine).
+        # This is just to make sorting them in chronological order easier,
+        # and the project is written under that assumption, but if you want
+        # to do something else, be my guest. It's your blog, after all. :)
 
         # Open the file. If it exists, that is.
-        open(my $f, "+<", @_)
-            or die "Can't open @_: $!";
-        
-        # Snag the first line so we can use it as the future filename.
-        # Again, I assume the aforementioned timestamp - it's honestly completely arbitrary,
-        # but I like it because it automatically sorts posts in release order, so I recommend
-        # that you also use it.
-        my $newfile = readline($f);
-        chomp();
+        open(my $f, "+<", $path)
+            or die "Can't open +< $path: $!";
 
         while (my $line = readline($f)) {
-            my @line = map qr/$line/si, ""
+            my @currentline = map qr/$line/si, "";
         }
+
+        # Convert resulting file to HTML
+
     } else {
         die "You need to pass an absolute file path for this subroutine to work.
         It seriously can't do anything without a file with which to do its thing.";
