@@ -68,7 +68,7 @@ sub parse {
 
         # Get new file name
         $path =~ s/.md//;
-        
+
         # Make the webpage
         copy("template.html", "$path.html") or die "Document creation failed: $!";
         #print $html;
