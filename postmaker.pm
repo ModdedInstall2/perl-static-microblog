@@ -14,6 +14,9 @@ use warnings;
 # Import pmarkdown so we can use it to convert our blogposts into HTML.
 use Markdown::Perl;
 
+# Necessary module (to my knowledge) for using the template.
+use File::Copy;
+
 # Expose the parse subroutine to be run externally.
 # I don't actually know if I need to do this, but it can't hurt, can it?
 use Exporter;
@@ -62,10 +65,16 @@ sub parse {
         my $converter = Markdown::Perl->new();
         $converter->set_mode("cmark");
         my $html = $converter->convert($document);
-        print $html;
+
+        # Get new file name
+        $path =~ s/.md//;
+        
+        # Make the webpage
+        copy("template.html", "$path.html") or die "Document creation failed: $!";
+        #print $html;
 
     } else {
-        die "You need to pass an absolute file path for this subroutine to work. \n$!";
+        die "You need to pass an absolute file path for this subroutine to work.\n$!";
     }
 }
 
